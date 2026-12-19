@@ -17,7 +17,7 @@ jobs:
     container: fedora:43
     steps:
     - name: Install dependencies
-      run: dnf install -y --setopt=install_weak_deps=False git tar zstd curl gcc gcc-c++ make cmake pkgconf-pkg-config llvm-devel clang clang-devel opencv-devel alsa-lib-devel
+      run: dnf install -y --setopt=install_weak_deps=False git tar zstd curl gcc gcc-c++ make cmake pkgconf-pkg-config llvm-devel clang clang-devel opencv-devel alsa-lib-devel openssl-devel
 
     - uses: actions/checkout@v4
 
