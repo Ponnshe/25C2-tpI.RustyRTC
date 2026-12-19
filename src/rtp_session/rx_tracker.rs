@@ -61,11 +61,9 @@ impl RxTracker {
         let exp_delta = expected_total.saturating_sub(self.expected_prev);
         let rec_delta = self.received_unique.saturating_sub(self.received_prev);
         let lost_delta = exp_delta.saturating_sub(rec_delta);
-        let fraction_lost = if exp_delta == 0 {
-            0
-        } else {
-            ((lost_delta * 256) / exp_delta) as u8
-        };
+        let fraction_lost = (lost_delta * 256)
+            .checked_div(exp_delta)
+            .map_or(0, |v| v as u8);
 
         self.expected_prev = expected_total;
         self.received_prev = self.received_unique;
