@@ -592,7 +592,7 @@ impl IceAgent {
             }
         }
 
-        pairs.sort_by(|a, b| b.priority.cmp(&a.priority));
+        pairs.sort_by_key(|p| std::cmp::Reverse(p.priority));
 
         let count = pairs.len();
         self.candidate_pairs = pairs;
