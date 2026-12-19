@@ -145,12 +145,11 @@ impl SctpSession {
     }
 
     pub fn buffered_amount(&self) -> usize {
-        if let Ok(mut guard) = self.association.lock() {
-            if let Some(assoc) = guard.as_mut() {
-                if let Ok(stream) = assoc.stream(0) {
-                    return stream.buffered_amount().unwrap_or(0);
-                }
-            }
+        if let Ok(mut guard) = self.association.lock()
+            && let Some(assoc) = guard.as_mut()
+            && let Ok(stream) = assoc.stream(0)
+        {
+            return stream.buffered_amount().unwrap_or(0);
         }
         0
     }

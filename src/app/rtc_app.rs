@@ -769,10 +769,9 @@ impl RtcApp {
                         progress,
                         ..
                     } = &mut self.file_transfer_state
+                        && *current_id == id
                     {
-                        if *current_id == id {
-                            *progress = (current as f32 / total as f32) * 100.0;
-                        }
+                        *progress = (current as f32 / total as f32) * 100.0;
                     }
                 }
                 EngineEvent::DownloadProgress { id, current } => {
@@ -782,10 +781,10 @@ impl RtcApp {
                         total_size,
                         ..
                     } = &mut self.file_transfer_state
+                        && *current_id == id
+                        && *total_size > 0
                     {
-                        if *current_id == id && *total_size > 0 {
-                            *progress = (current as f32 / *total_size as f32) * 100.0;
-                        }
+                        *progress = (current as f32 / *total_size as f32) * 100.0;
                     }
                 }
                 EngineEvent::ToggleAudio(muted) => {

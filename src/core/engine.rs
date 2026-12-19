@@ -398,12 +398,11 @@ impl Engine {
                                 if sending_files_clone.load(Ordering::SeqCst) {
                                     // Check buffered amount ONCE before the burst
                                     let mut high_buffer = false;
-                                    if let Ok(guard) = session_clone.lock() {
-                                        if let Some(sess) = guard.as_ref() {
-                                            if sess.buffered_amount() > 512_000 {
-                                                high_buffer = true;
-                                            }
-                                        }
+                                    if let Ok(guard) = session_clone.lock()
+                                        && let Some(sess) = guard.as_ref()
+                                        && sess.buffered_amount() > 512_000
+                                    {
+                                        high_buffer = true;
                                     }
 
                                     if !high_buffer {
