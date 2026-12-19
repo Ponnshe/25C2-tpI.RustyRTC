@@ -301,7 +301,7 @@ impl SctpSender {
             let remote: SocketAddr = "192.168.1.1:5000"
                 .parse()
                 .expect("Invalid dummy IP address");
-            let mut config = ClientConfig::default();
+            let config = ClientConfig::default();
             match endpoint.connect(config, remote) {
                 Ok((handle, assoc)) => {
                     *assoc_guard = Some(assoc);
