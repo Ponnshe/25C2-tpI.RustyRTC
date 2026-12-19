@@ -536,7 +536,7 @@ fn upload_plane(
         if src_end > data.len() {
             // Source data is smaller than expected for this row.
             // Avoid panicking by padding the rest of the row with black.
-            let valid_len = data.len().saturating_sub(src_start).max(0);
+            let valid_len = data.len().saturating_sub(src_start);
             if valid_len > 0 {
                 aligned_data.extend_from_slice(&data[src_start..src_start + valid_len]);
             }
