@@ -40,17 +40,13 @@ pub fn parse_sctp_packet_summary(packet: &[u8]) -> String {
             // TSN(4) + Stream ID(2) + SSN(2) + PPI(4) + Payload Data...
             if chunk_length < 16 {
                 summary.push_str("[BadDataChunk]");
-            } else {
-                if let Ok(tsn) = cursor.read_u32::<BigEndian>() {
-                    if let Ok(sid) = cursor.read_u16::<BigEndian>() {
-                        if let Ok(ssn) = cursor.read_u16::<BigEndian>() {
-                            // Skipping PPI(4) to just advance
-                            let _ = cursor.read_u32::<BigEndian>(); // PPI
-                            summary
-                                .push_str(&format!("[DATA:TSN={},SID={},SSN={}]", tsn, sid, ssn));
-                        }
-                    }
-                }
+            } else if let Ok(tsn) = cursor.read_u32::<BigEndian>()
+                && let Ok(sid) = cursor.read_u16::<BigEndian>()
+                && let Ok(ssn) = cursor.read_u16::<BigEndian>()
+            {
+                // Skipping PPI(4) to just advance
+                let _ = cursor.read_u32::<BigEndian>(); // PPI
+                summary.push_str(&format!("[DATA:TSN={},SID={},SSN={}]", tsn, sid, ssn));
             }
         } else if chunk_type == 6 {
             summary.push_str("[ABORT]");
@@ -85,16 +81,21 @@ pub fn parse_sctp_packet_summary(packet: &[u8]) -> String {
             break;
         }
 
-        if let Err(_) = cursor.seek(std::io::SeekFrom::Current(remaining_in_chunk)) {
+        if cursor
+            .seek(std::io::SeekFrom::Current(remaining_in_chunk))
+            .is_err()
+        {
             break;
         }
 
         // Padding
         let padding = (4 - (chunk_length % 4)) % 4;
-        if padding > 0 {
-            if let Err(_) = cursor.seek(std::io::SeekFrom::Current(padding as i64)) {
-                break;
-            }
+        if padding > 0
+            && cursor
+                .seek(std::io::SeekFrom::Current(padding as i64))
+                .is_err()
+        {
+            break;
         }
     }
 
