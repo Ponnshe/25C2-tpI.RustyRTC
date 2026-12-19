@@ -26,6 +26,7 @@ pub struct SctpSender {
 }
 
 impl SctpSender {
+    #[allow(clippy::too_many_arguments)]
     pub fn new(
         log_sink: Arc<dyn LogSink>,
         tx: Sender<SctpEvents>,
