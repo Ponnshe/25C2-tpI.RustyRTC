@@ -969,12 +969,10 @@ mod tests {
                 SignalingMsg::PeerJoined {
                     session_id: sid,
                     username,
-                } => {
-                    if m.client_id_target == alice {
-                        assert_eq!(sid, &session_id);
-                        assert_eq!(username, "bob");
-                        saw_peer_joined = true;
-                    }
+                } if m.client_id_target == alice => {
+                    assert_eq!(sid, &session_id);
+                    assert_eq!(username, "bob");
+                    saw_peer_joined = true;
                 }
                 _ => {} // Ignore other messages like PeersOnline
             }
@@ -1259,12 +1257,10 @@ mod tests {
                 SignalingMsg::PeerJoined {
                     session_id: sid,
                     username,
-                } => {
-                    if m.client_id_target == alice {
-                        assert_eq!(sid, &session_id);
-                        assert_eq!(username, "bob");
-                        saw_peer_joined = true;
-                    }
+                } if m.client_id_target == alice => {
+                    assert_eq!(sid, &session_id);
+                    assert_eq!(username, "bob");
+                    saw_peer_joined = true;
                 }
                 _ => {}
             }
