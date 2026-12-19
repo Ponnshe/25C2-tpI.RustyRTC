@@ -1,3 +1,5 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+
 use byteorder::{BigEndian, WriteBytesExt};
 use rustyrtc::sctp::debug_utils::parse_sctp_packet_summary;
 use std::io::Write;
