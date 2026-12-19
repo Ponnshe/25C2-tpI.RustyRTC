@@ -75,7 +75,7 @@ pub fn parse_sctp_packet_summary(packet: &[u8]) -> String {
         chunk_count += 1;
 
         // Move to next chunk (padded to 4 bytes boundary)
-        let current_pos = cursor.position();
+        let _current_pos = cursor.position();
 
         let bytes_read_in_body = if chunk_type == 0 { 12 } else { 0 };
         let remaining_in_chunk = (chunk_length as i64) - 4 - bytes_read_in_body;
