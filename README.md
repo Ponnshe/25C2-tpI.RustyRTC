@@ -119,7 +119,7 @@ The project has more than 200 unit and integration tests, and CI runs them on ev
 
 ## Team
 
-Tom Pinargote, Nervo Olalla, Alexander Villa and Nicolas Cazal.
+Tom Pinargote ([@tompivel](https://github.com/tompivel)), Nervo Olalla ([@Ponnshe](https://github.com/Ponnshe)), Alexander Villa and Nicolas Cazal ([@NicoCoronelCaz](https://github.com/NicoCoronelCaz)).
 
 ### My part (Nervo Olalla)
 
